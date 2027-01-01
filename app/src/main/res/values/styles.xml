@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.MasterUsage.Light" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/light_bg</item>
+        <item name="android:colorPrimary">@color/light_accent</item>
+        <item name="android:colorAccent">@color/light_accent</item>
+        <item name="android:textColorPrimary">@color/light_text</item>
+        <item name="android:statusBarColor">@color/light_surface</item>
+        <item name="android:navigationBarColor">@color/light_bg</item>
+    </style>
+
+    <style name="Theme.MasterUsage.Dark" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/dark_bg</item>
+        <item name="android:colorPrimary">@color/dark_accent</item>
+        <item name="android:colorAccent">@color/dark_accent</item>
+        <item name="android:textColorPrimary">@color/dark_text</item>
+        <item name="android:statusBarColor">@color/dark_surface</item>
+        <item name="android:navigationBarColor">@color/dark_bg</item>
+    </style>
+
+    <style name="Theme.MasterUsage.Sunlight" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/sunlight_bg</item>
+        <item name="android:colorPrimary">@color/sunlight_accent</item>
+        <item name="android:colorAccent">@color/sunlight_accent</item>
+        <item name="android:textColorPrimary">@color/sunlight_text</item>
+        <item name="android:statusBarColor">@color/sunlight_surface</item>
+        <item name="android:navigationBarColor">@color/sunlight_bg</item>
+    </style>
+
+    <style name="Theme.MasterUsage.Olive" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/olive_bg</item>
+        <item name="android:colorPrimary">@color/olive_accent</item>
+        <item name="android:colorAccent">@color/olive_accent</item>
+        <item name="android:textColorPrimary">@color/olive_text</item>
+        <item name="android:statusBarColor">@color/olive_surface</item>
+        <item name="android:navigationBarColor">@color/olive_bg</item>
+    </style>
+</resources>

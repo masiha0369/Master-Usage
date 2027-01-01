@@ -1,0 +1,283 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/mainRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <!-- Top App Bar (Trailing Order: Language -> Theme -> About, 320dp-safe) -->
+    <LinearLayout
+        android:id="@+id/mainTopBar"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="12dp"
+        android:paddingEnd="10dp">
+
+        <TextView
+            android:id="@+id/mainTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="6dp"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:singleLine="true"
+            android:text="@string/app_name"
+            android:textAlignment="viewStart"
+            android:textSize="17sp" />
+
+        <ImageButton
+            android:id="@+id/btnMainLang"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_marginEnd="6dp"
+            android:contentDescription="@string/cd_change_language"
+            android:padding="9dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_translate" />
+
+        <Button
+            android:id="@+id/btnMainTheme"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:layout_marginEnd="6dp"
+            android:minWidth="0dp"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:singleLine="true"
+            android:text="@string/theme_button_short"
+            android:textAllCaps="false"
+            android:textSize="12sp" />
+
+        <Button
+            android:id="@+id/btnMainAbout"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:contentDescription="@string/about_title"
+            android:minWidth="0dp"
+            android:padding="0dp"
+            android:singleLine="true"
+            android:text="@string/about_icon_label"
+            android:textAllCaps="false"
+            android:textSize="16sp" />
+    </LinearLayout>
+
+    <!-- Non-blocking crash / LKG rollback recovery banner -->
+    <TextView
+        android:id="@+id/mainRecoveryBanner"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="16dp"
+        android:padding="10dp"
+        android:text="@string/rollback_banner_text"
+        android:textSize="12sp"
+        android:visibility="gone" />
+
+    <!-- Permission Gate (Shown when PACKAGE_USAGE_STATS is not granted) -->
+    <LinearLayout
+        android:id="@+id/permissionContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="16dp"
+        android:orientation="vertical"
+        android:padding="20dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/permissionTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/permission_title"
+            android:textSize="18sp" />
+
+        <TextView
+            android:id="@+id/permissionDesc"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:lineSpacingExtra="3dp"
+            android:text="@string/permission_description"
+            android:textIsSelectable="true"
+            android:textSize="14sp" />
+
+        <Button
+            android:id="@+id/btnGrantUsageAccess"
+            android:layout_width="match_parent"
+            android:layout_height="46dp"
+            android:layout_marginTop="18dp"
+            android:text="@string/grant_usage_access"
+            android:textAllCaps="false"
+            android:textSize="14sp" />
+    </LinearLayout>
+
+    <!-- 4-Module Home Dashboard -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:id="@+id/homeMenuContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:id="@+id/homeSubtitleText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="14dp"
+                android:lineSpacingExtra="2dp"
+                android:text="@string/home_subtitle"
+                android:textSize="13sp" />
+
+            <!-- Card 1: Daily Screen Time (12:00 AM Standard) -->
+            <LinearLayout
+                android:id="@+id/cardDailyScreenTime"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:id="@+id/tagDailyScreenTime"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/section_daily_st_tag"
+                    android:textSize="11sp" />
+
+                <TextView
+                    android:id="@+id/titleDailyScreenTime"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="@string/section_daily_st_title"
+                    android:textSize="17sp" />
+
+                <TextView
+                    android:id="@+id/descDailyScreenTime"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:lineSpacingExtra="2dp"
+                    android:text="@string/section_daily_st_desc"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+            <!-- Card 2: Daily Data Usage (12:00 AM Standard) -->
+            <LinearLayout
+                android:id="@+id/cardDailyDataUsage"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:id="@+id/tagDailyDataUsage"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/section_daily_data_tag"
+                    android:textSize="11sp" />
+
+                <TextView
+                    android:id="@+id/titleDailyDataUsage"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="@string/section_daily_data_title"
+                    android:textSize="17sp" />
+
+                <TextView
+                    android:id="@+id/descDailyDataUsage"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:lineSpacingExtra="2dp"
+                    android:text="@string/section_daily_data_desc"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+            <!-- Card 3: Custom App Usage -->
+            <LinearLayout
+                android:id="@+id/cardCustomScreenTime"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:id="@+id/tagCustomScreenTime"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/section_custom_st_tag"
+                    android:textSize="11sp" />
+
+                <TextView
+                    android:id="@+id/titleCustomScreenTime"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="@string/section_custom_st_title"
+                    android:textSize="17sp" />
+
+                <TextView
+                    android:id="@+id/descCustomScreenTime"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:lineSpacingExtra="2dp"
+                    android:text="@string/section_custom_st_desc"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+            <!-- Card 4: Custom Data Usage -->
+            <LinearLayout
+                android:id="@+id/cardCustomDataUsage"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:clickable="true"
+                android:focusable="true"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:id="@+id/tagCustomDataUsage"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/section_custom_data_tag"
+                    android:textSize="11sp" />
+
+                <TextView
+                    android:id="@+id/titleCustomDataUsage"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="@string/section_custom_data_title"
+                    android:textSize="17sp" />
+
+                <TextView
+                    android:id="@+id/descCustomDataUsage"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:lineSpacingExtra="2dp"
+                    android:text="@string/section_custom_data_desc"
+                    android:textSize="13sp" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>
