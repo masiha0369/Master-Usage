@@ -29,13 +29,20 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Build Debug & Release APKs
-        run: gradle assembleDebug assembleRelease --stacktrace
+      - name: Decode Release Keystore
+        run: echo "${{ secrets.SIGNING_KEY }}" | base64 --decode > app/release.jks
 
-      - name: Upload Debug APK artifact
+      - name: Build Signed Release APK
+        env:
+          KEY_STORE_PASSWORD: ${{ secrets.KEY_STORE_PASSWORD }}
+          ALIAS: ${{ secrets.ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: gradle assembleRelease --stacktrace
+
+      - name: Upload Signed Release APK
         uses: actions/upload-artifact@v4
         with:
-          name: Master-Usage-debug-apk
-          path: app/build/outputs/apk/debug/*.apk
+          name: Master-Usage-Phase-1-Signed
+          path: app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
           retention-days: 30

@@ -12,7 +12,7 @@ android {
         minSdk = 21
         targetSdk = 35
         versionCode = 1
-        versionName = "1.0.0"
+        versionName = "phase 1"
 
         // Bundle all 12 offline locales (en, hi, es, ar RTL, pt, id/in, fr, ru, de, bn, ja, zh-rCN).
         resourceConfigurations += listOf(
@@ -20,9 +20,20 @@ android {
             "fr", "ru", "de", "bn", "ja", "zh-rCN"
         )
     }
-
+    signingConfigs {
+        create("release") {
+            val ksFile = file("release.jks")
+            if (ksFile.exists()) {
+                storeFile = ksFile
+                storePassword = System.getenv("KEY_STORE_PASSWORD")
+                keyAlias = System.getenv("ALIAS")
+                keyPassword = System.getenv("KEY_PASSWORD")
+            }
+        }
+    }
     buildTypes {
         release {
+            signingConfig = signingConfigs.getByName("release")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(
@@ -35,7 +46,6 @@ android {
             isShrinkResources = false
         }
     }
-
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
