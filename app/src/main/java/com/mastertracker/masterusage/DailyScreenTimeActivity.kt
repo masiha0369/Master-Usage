@@ -60,13 +60,14 @@ class DailyScreenTimeActivity : BaseActivity() {
         updateBoundsLabel()
 
         adapter = DailyScreenTimeAdapter(this, palette) { item ->
+            val rangeLabel = ExactUsageFetcher.formatDayLabel(this, currentStartMs)
             val intent = Intent(this, AppDetailActivity::class.java).apply {
                 putExtra(AppDetailActivity.EXTRA_PACKAGE_NAME, item.packageName)
                 putExtra(AppDetailActivity.EXTRA_APP_NAME, item.appName)
                 putExtra(AppDetailActivity.EXTRA_MODE, TrackingMode.SCREEN_TIME.key)
                 putExtra(AppDetailActivity.EXTRA_START_TIME, currentStartMs)
                 putExtra(AppDetailActivity.EXTRA_END_TIME, currentEndMs)
-                putExtra(AppDetailActivity.EXTRA_RANGE_LABEL, ExactUsageFetcher.formatDayLabel(this, currentStartMs))
+                putExtra(AppDetailActivity.EXTRA_RANGE_LABEL, rangeLabel)
             }
             SafeGuards.safeStartActivity(this, intent)
         }
